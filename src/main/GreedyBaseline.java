@@ -1,26 +1,21 @@
 package uy.fing.ae;
 
-import java.nio.file.*;
+import java.nio.file.Path;
 import java.util.Locale;
-import uy.fing.ae.Simulator.*;
+import java.util.Map;
 
-/** Horizonte rodante con el baseline voraz (sin jMetal). Uso: GreedyBaseline [pasos] [dirDatos] */
+/** Baseline voraz sobre el calendario (sin jMetal). Uso: GreedyBaseline [days=7] [out=out] [tag=base] [data=datos] [demand=...] ... (ver Scenario) */
 public class GreedyBaseline {
-    public static void main(String[] a) throws Exception {
-        int steps = a.length > 0 ? Integer.parseInt(a[0]) : 21;
-        Instance in = a.length > 1 ? Instance.load(Path.of(a[1])) : Instance.synthetic(2000, 12, 42);
+    public static void main(String[] args) throws Exception {
+        Map<String, String> a = Scenario.parse(args);
+        Instance in = Scenario.build(a);
         Simulator sim = new Simulator(in);
-        State st = sim.initial();
-        double hours = 0, dist = 0;
-        for (int t = 0; t < steps; t++) {
-            int[] g = Greedy.plan(sim, in, st, t % 3);
-            Result r = sim.evaluate(st, t % 3, g, true);
-            st = r.first;
-            int viol = 0;
-            for (int x : st.age) viol += Math.max(0, x - Instance.MAX_AGE);
-            hours += Instance.DELTA * r.fullFirst; dist += r.f2First;
-            System.out.printf(Locale.ROOT, "t=%d turno=%d llenos=%d dist=%.0f violR1=%d%n", t, t % 3, r.fullFirst, r.f2First, viol);
-        }
-        System.out.printf(Locale.ROOT, "TOTAL horas-llenos=%.0f distancia=%.0f%n", hours, dist);
+        int steps = Integer.parseInt(a.getOrDefault("days", "7")) * Instance.H;
+        String out = a.getOrDefault("out", "out"), tag = a.getOrDefault("tag", "base");
+        RollingCore.Metrics m = RollingCore.run(in, sim, (st, t, prev) -> Greedy.plan(sim, in, st, t), steps, Path.of(out, tag, "greedy"));
+        RollingCore.appendSummary(Path.of(out, "rolling_summary.csv"), "greedy", 0, tag + " | " + Scenario.describe(a), in, m);
+        System.out.printf(Locale.ROOT, "greedy %d pasos: horas-llenas=%.0f exceso-tau=%.1f desbordes(cont-turno)=%.0f v=%.0f distancia=%.0f cpu=%.1fs llenos-final=%d%n",
+                          steps, m.horas, m.exceso, m.desbordes, m.v, m.dist, m.cpu, m.llenosFinal);
+        System.out.println("detalle en " + Path.of(out, tag, "greedy"));
     }
 }

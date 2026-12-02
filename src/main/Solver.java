@@ -9,10 +9,19 @@ import org.uma.jmetal.solution.integersolution.IntegerSolution;
 public final class Solver {
     private Solver() {}
 
+    // operadores (se pueden cambiar por línea de comandos: cx=0.9 mut=1.0 (múltiplo de 1/n) swap=0.2)
+    static double CX = 0.9, MUT_MULT = 1.0, SWAP = 0.2;
+
+    public static void configure(java.util.Map<String, String> a) {
+        CX = Double.parseDouble(a.getOrDefault("cx", "0.9"));
+        MUT_MULT = Double.parseDouble(a.getOrDefault("mut", "1.0"));
+        SWAP = Double.parseDouble(a.getOrDefault("swap", "0.2"));
+    }
+
     /** alg = "nsga2" | "spea2". Devuelve el frente aproximado. */
     public static List<IntegerSolution> run(String alg, WastePlanningProblem p, Instance in, int popSize, int maxEvals) {
-        var cx = new StageCrossover(0.9, in.kMax, true);
-        var mut = new StageMutation(1.0 / p.numberOfGenes(), 0.2, in.kMax, in.active);
+        var cx = new StageCrossover(CX, in.kMax, true);
+        var mut = new StageMutation(MUT_MULT / p.numberOfGenes(), SWAP, in.kMax, in.active);
         Algorithm<List<IntegerSolution>> a;
         if (alg.equals("nsga2"))
             a = new NSGAIIBuilder<>(p, cx, mut, popSize).setMaxEvaluations(maxEvals).build();
@@ -23,7 +32,7 @@ public final class Solver {
     }
 
     /** Elige del frente la solución factible (v mínimo) más cercana al punto ideal con objetivos normalizados. */
-    public static int[] pick(List<IntegerSolution> front, Simulator sim, Instance in, Simulator.State st, int h0) {
+    public static int[] pick(List<IntegerSolution> front, Simulator sim, Instance in, Simulator.State st, int t0) {
         int m = front.size();
         int[][] genes = new int[m][];
         double[][] f = new double[m][];
@@ -31,7 +40,7 @@ public final class Solver {
         for (int s = 0; s < m; s++) {
             genes[s] = new int[front.get(s).variables().size()];
             for (int j = 0; j < genes[s].length; j++) genes[s][j] = front.get(s).variables().get(j);
-            Simulator.Result r = sim.evaluate(st, h0, genes[s], false);
+            Simulator.Result r = sim.evaluate(st, t0, genes[s], false);
             f[s] = new double[]{r.f1, r.f2, r.v};
             minV = Math.min(minV, r.v);
         }

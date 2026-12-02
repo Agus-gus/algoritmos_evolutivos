@@ -33,7 +33,23 @@ public class Validacion {
         Simulator sim = new Simulator(in);
         sim.generateAfterCollect = false;              // convención del informe: q(t+1)=0 si se recolecta
         System.out.println("== A) Consistencia con el informe ==");
-        constantes(in); idw(); dinamica(in); recoleccion(in, sim); r1(in, sim); diferencial(in, sim);
+        constantes(in); idw(); dinamica(in); recoleccion(in, sim); r1(in, sim);
+        diferencial(in, sim, "semana laboral, ventana " + in.window);
+        // calendario: empieza el viernes, fin de semana con demanda/flota/tránsito distintos, y ventana de 5 etapas
+        int w0 = in.window, sd0 = in.startDow, km0 = in.kMax;
+        double[] dem0 = in.demandDT.clone();
+        int[][] fl0 = new int[3][];
+        for (int d = 0; d < 3; d++) fl0[d] = in.fleetDT[d].clone();
+        boolean[][][] al0 = new boolean[3][3][];
+        for (int d = 0; d < 3; d++) for (int h = 0; h < 3; h++) al0[d][h] = in.allowedDT[d][h].clone();
+        in.startDow = 4; in.window = 5;
+        in.demandDT[1] = 0.8; in.demandDT[2] = 0.6;
+        for (int h = 0; h < 3; h++) { in.fleetDT[1][h] = Math.max(1, (int) Math.round(in.fleetDT[0][h] * 0.7)); in.fleetDT[2][h] = Math.max(1, (int) Math.round(in.fleetDT[0][h] * 0.4)); }
+        for (int z = 0; z < in.nZones; z += 3) for (int h = 0; h < 3; h++) in.allowedDT[2][h][z] = !in.allowedDT[0][h][z];
+        in.refreshKMax();
+        diferencial(in, sim, "viernes->fin de semana (demanda 0,8/0,6; flota 0,7/0,4; tránsito distinto), ventana 5");
+        check("calendario desde viernes: t=0..2 laborable, t=3..5 sábado, t=6..8 domingo, t=9 vuelve a laborable", in.dayType(0) == 0 && in.dayType(3) == 1 && in.dayType(6) == 2 && in.dayType(9) == 0, "");
+        in.startDow = sd0; in.window = w0; in.demandDT = dem0; in.fleetDT = fl0; in.allowedDT = al0; in.refreshKMax();
         System.out.println("== B) Baseline voraz ==");
         greedy(in, sim);
         if (real) { System.out.println("== C) Realismo de los datos ==");  realidad(in); }
@@ -84,7 +100,7 @@ public class Validacion {
             int h = t % 3;
             sim.step(s, h, none);
             for (int i = 0; i < in.n; i++) {
-                cum[i] += in.dq[h][i];
+                cum[i] += in.dq[h][i] * in.demandAt(t);
                 double q = Math.min(Instance.CAP, cum[i]);
                 ageExp[i] = q >= Instance.CAP - 1e-9 ? ageExp[i] + 1 : 0;
                 if (Math.abs(s.q[i] - q) > 1e-6 || s.age[i] != ageExp[i]) bad++;
@@ -119,7 +135,7 @@ public class Validacion {
                     if (af.age[i] != 0) ageReset = false;
                 } else {
                     if (in.zone[i] == z && b.q[i] > 0) maxU = Math.max(maxU, prio);
-                    if (Math.abs(af.q[i] - Math.min(Instance.CAP, b.q[i] + in.dq[h][i])) > 1e-6) others = false;
+                    if (Math.abs(af.q[i] - Math.min(Instance.CAP, b.q[i] + in.dq[h][i] * in.demandAt(h))) > 1e-6) others = false;
                 }
             }
             long full = Arrays.stream(in.byZone[z]).filter(i -> b.q[i] >= Instance.CAP - 1e-9).count();
@@ -139,11 +155,11 @@ public class Validacion {
         int z = -1, h0 = -1;
         outer:
         for (int h = 0; h < 3; h++)
-            for (int zz : in.active) if (in.allowed[h][zz] && in.fleet[h] >= 1) { z = zz; h0 = h; break outer; }
+            for (int zz : in.active) if (in.allowedAt(h, zz) && in.fleetAt(h) >= 1) { z = zz; h0 = h; break outer; }
         State st = new State(in.n);
         int c = in.byZone[z][0];
         st.q[c] = Instance.CAP; st.age[c] = 6;
-        int[] g0 = new int[3 * in.kMax], g1 = new int[3 * in.kMax];
+        int[] g0 = new int[in.window * in.kMax], g1 = new int[in.window * in.kMax];
         g1[0] = z + 1;                                     // un camión a la zona de c en la etapa 1
         double vNo = sim.evaluate(st, h0, g0, false).v, vSi = sim.evaluate(st, h0, g1, false).v;
         check("R1: contenedor con a=6 sin recolectar acumula violación (1+2+3); recolectarlo en la etapa 1 la evita",
@@ -159,12 +175,13 @@ public class Validacion {
         double[] q = start.q.clone();
         int[] age = start.age.clone();
         int K = in.kMax, Z = in.nZones;
-        for (int p = 0; p < 3; p++) {
-            int h = (h0 + p) % 3;
+        for (int p = 0; p < in.window; p++) {
+            int t = h0 + p, h = t % 3;
+            int dow = (in.startDow + t / 3) % 7, dt = dow < 5 ? 0 : (dow == 5 ? 1 : 2);   // calendario recalculado aparte
             int[] trucks = new int[Z];
             for (int k = 0; k < K; k++) {
                 int g = o.genes[p * K + k];
-                boolean valid = k < in.fleet[h] && g >= 0 && g <= Z && (g == 0 || in.allowed[h][g - 1]);   // R3 y R2
+                boolean valid = k < in.fleetDT[dt][h] && g >= 0 && g <= Z && (g == 0 || in.allowedDT[dt][h][g - 1]);   // R3 y R2
                 if (!valid) { o.genes[p * K + k] = 0; continue; }
                 if (g > 0) { trucks[g - 1]++; o.f2 += in.distSite[g - 1]; }
             }
@@ -193,7 +210,7 @@ public class Validacion {
             for (int i = 0; i < in.n; i++) {
                 if (taken[i]) { q[i] = 0; age[i] = 0; }
                 else {
-                    q[i] = Math.min(Instance.CAP, q[i] + in.dq[h][i]);
+                    q[i] = Math.min(Instance.CAP, q[i] + in.dq[h][i] * in.demandDT[dt]);
                     age[i] = q[i] >= Instance.CAP - 1e-9 ? age[i] + 1 : 0;
                 }
                 if (q[i] >= Instance.CAP - 1e-9) { nFull[in.zone[i]]++; full++; }
@@ -209,20 +226,20 @@ public class Validacion {
 
     static boolean close(double x, double y) { return Math.abs(x - y) <= 1e-6 * (1 + Math.abs(y)); }
 
-    static void diferencial(Instance in, Simulator sim) {
+    static void diferencial(Instance in, Simulator sim, String etiqueta) {
         Random rnd = new Random(123);
         int[] none = new int[in.nZones];
         State empty = new State(in.n), warm = new State(in.n), over = new State(in.n);
-        for (int t = 0; t < 12; t++) warm = sim.evaluate(warm, t % 3, Greedy.plan(sim, in, warm, t % 3), true).first;
-        for (int t = 0; t < 15; t++) sim.step(over, t % 3, none);
+        for (int t = 0; t < 12; t++) warm = sim.evaluate(warm, t, Greedy.plan(sim, in, warm, t), true).first;
+        for (int t = 0; t < 15; t++) sim.step(over, t, none);
         State[] starts = {empty, warm, over};
         String[] names = {"vacío", "precalentado (voraz)", "sobrecargado (sin camiones)"};
         for (int si = 0; si < 3; si++) {
             int badObj = 0, badGenes = 0, badState = 0, trials = 60, nViol = 0;
             for (int t = 0; t < trials; t++) {
-                int[] genes = new int[3 * in.kMax];
+                int[] genes = new int[in.window * in.kMax];
                 for (int j = 0; j < genes.length; j++) genes[j] = rnd.nextDouble() < 0.25 ? 0 : 1 + rnd.nextInt(in.nZones);
-                int h0 = t % 3;
+                int h0 = t % 9;   // paso absoluto de inicio: cruza turnos y días (y el fin de semana si startDow=4)
                 Orc o = oracle(in, starts[si], h0, genes);
                 int[] gs = genes.clone();
                 Result r = sim.evaluate(starts[si], h0, gs, true);
@@ -233,7 +250,7 @@ public class Validacion {
                 if (!st) badState++;
                 if (o.v > 0) nViol++;
             }
-            String tag = " [estado " + names[si] + ", " + trials + " planes aleatorios]";
+            String tag = " [" + etiqueta + "; estado " + names[si] + ", " + trials + " planes]";
             check("f1, f2 y v del Simulator = oráculo independiente" + tag, badObj == 0, badObj + " discrepancias");
             check("reparación R2/R3 idéntica a la del oráculo" + tag, badGenes == 0, badGenes + " discrepancias");
             check("estado tras la 1ª etapa (el que se ejecuta en el horizonte rodante) idéntico" + tag, badState == 0, badState + " discrepancias");
@@ -244,14 +261,14 @@ public class Validacion {
     // ---------------------------------------------------------------- baseline voraz
     static void greedy(Instance in, Simulator sim) {
         State st = new State(in.n);
-        for (int t = 0; t < 12; t++) st = sim.evaluate(st, t % 3, Greedy.plan(sim, in, st, t % 3), true).first;
+        for (int t = 0; t < 12; t++) st = sim.evaluate(st, t, Greedy.plan(sim, in, st, t), true).first;
         int h0 = 0, K = in.kMax;
         int[] g = Greedy.plan(sim, in, st, h0);
         boolean valid = true;
-        for (int p = 0; p < 3; p++)
+        for (int p = 0; p < in.window; p++)
             for (int k = 0; k < K; k++) {
-                int h = (h0 + p) % 3, x = g[p * K + k];
-                if (x != 0 && (k >= in.fleet[h] || !in.allowed[h][x - 1])) valid = false;
+                int t = h0 + p, x = g[p * K + k];
+                if (x != 0 && (k >= in.fleetAt(t) || !in.allowedAt(t, x - 1))) valid = false;
             }
         check("voraz respeta flota (R3) y tránsito (R2) sin necesitar reparación", valid, "");
         Result rg = sim.evaluate(st, h0, g.clone(), false), r0 = sim.evaluate(st, h0, new int[g.length], false);
@@ -286,11 +303,13 @@ public class Validacion {
              pct(tf, .1), pct(tf, .5), pct(tf, .9), in.n - tf.length, Arrays.stream(daily).filter(d -> d >= Instance.CAP).count());
         double[] nz = Arrays.stream(in.byZone).mapToDouble(x -> x.length).sorted().toArray();
         info("contenedores por zona: min=%.0f mediana=%.0f max=%.0f | zonas vacías: %d", nz[0], pct(nz, .5), nz[nz.length - 1], in.nZones - in.active.length);
-        for (int h = 0; h < 3; h++) {
-            int blocked = 0;
-            for (int z = 0; z < in.nZones; z++) if (!in.allowed[h][z]) blocked++;
-            info("turno %d: zonas bloqueadas por tránsito = %d de %d (regla de tránsito a confirmar)", h + 1, blocked, in.nZones);
-        }
+        String[] dtn = {"laborable", "sábado", "domingo"};
+        for (int d = 0; d < 3; d++)
+            for (int h = 0; h < 3; h++) {
+                int blocked = 0;
+                for (int z = 0; z < in.nZones; z++) if (!in.allowedDT[d][h][z]) blocked++;
+                info("%s, turno %d: flota=%d, zonas bloqueadas por tránsito = %d de %d (regla de tránsito a confirmar)", dtn[d], h + 1, in.fleetDT[d][h], blocked, in.nZones);
+            }
         if (in.daysSince != null) {
             double[] lvl = new double[in.n];
             double md = 0;

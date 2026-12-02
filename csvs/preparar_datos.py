@@ -8,10 +8,12 @@ BASE = sys.argv[1] if len(sys.argv) > 1 else "."
 OUT = sys.argv[2] if len(sys.argv) > 2 else "datos"
 
 # --- PENDIENTE: coordenadas (lat, lon) de la Usina / Sitio de Disposición Final Felipe Cardoso ---
-SITE_LATLON = (-34.848613, -56.094328)            # ej.: (-34.xxxx, -56.xxxx)  <- copiarlas de Google Maps / IM
+SITE_LATLON = None            # ej.: (-34.xxxx, -56.xxxx)  <- copiarlas de Google Maps / IM
 # --- PROVISORIO: regla de tránsito (no hay archivo). nivel Alta => el Java bloquea la recolección (R2) ---
-ALTA_POR_TURNO = {1: {"B", "CH"}, 2: set(), 3: set()}        # turno -> municipios con tránsito Alta
-MEDIA_POR_TURNO = {1: set(), 2: {"B", "CH"}, 3: set()}       # (solo informativo; por defecto Media no bloquea)
+# EDITAR: municipios con tránsito Alta por tipo de día y turno (1=mañana, 2=tarde, 3=noche). Hoy igual para los 3 tipos de día.
+TIPOS_DIA = ["laborable", "sabado", "domingo"]
+ALTA = {td: {1: {"B", "CH"}, 2: set(), 3: set()} for td in TIPOS_DIA}
+MEDIA = {td: {1: set(), 2: {"B", "CH"}, 3: set()} for td in TIPOS_DIA}   # solo informativo; por defecto Media no bloquea
 
 if SITE_LATLON is None:
     sys.exit("Falta SITE_LATLON (lat, lon de la Usina Felipe Cardoso) en preparar_datos.py")
@@ -48,13 +50,14 @@ zon["n_contenedores"] = zon.id_zona.map(cont.id_zona.value_counts()).fillna(0).a
 zon.rename(columns={"centroide_x": "cx", "centroide_y": "cy"})[
     ["id_zona", "cx", "cy", "dist_sitio", "n_contenedores", "municipio"]].to_csv(os.path.join(OUT, "zonas.csv"), index=False)
 
-# tránsito provisorio por municipio y turno
+# tránsito provisorio por municipio, turno y tipo de día
 rows = []
 for _, z in zon.iterrows():
-    for h in (1, 2, 3):
-        nivel = "Alta" if z.municipio in ALTA_POR_TURNO[h] else "Media" if z.municipio in MEDIA_POR_TURNO[h] else "Baja"
-        rows.append((z.id_zona, h, nivel))
-pd.DataFrame(rows, columns=["id_zona", "turno", "nivel"]).to_csv(os.path.join(OUT, "transito.csv"), index=False)
+    for td in TIPOS_DIA:
+        for h in (1, 2, 3):
+            nivel = "Alta" if z.municipio in ALTA[td][h] else "Media" if z.municipio in MEDIA[td][h] else "Baja"
+            rows.append((z.id_zona, h, nivel, td))
+pd.DataFrame(rows, columns=["id_zona", "turno", "nivel", "tipo_dia"]).to_csv(os.path.join(OUT, "transito.csv"), index=False)
 
 # chequeos de escala
 gen_dia = 1.1 * pob["POB_TOT_23"].sum()

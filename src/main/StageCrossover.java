@@ -18,16 +18,9 @@ public class StageCrossover implements CrossoverOperator<IntegerSolution> {
         this.byStage = byStage;
     }
 
-    @Override
-    public double crossoverProbability() {
-        return prob;
-    }
-
-    @Override
-    public int numberOfRequiredParents() { return 2; }
-
-    @Override
-    public int numberOfGeneratedChildren() { return 2; }
+    @Override public double crossoverProbability() { return prob; }
+    @Override public int numberOfRequiredParents() { return 2; }
+    @Override public int numberOfGeneratedChildren() { return 2; }
 
     @Override
     public List<IntegerSolution> execute(List<IntegerSolution> parents) {
@@ -35,8 +28,8 @@ public class StageCrossover implements CrossoverOperator<IntegerSolution> {
         IntegerSolution b = (IntegerSolution) parents.get(1).copy();
         JMetalRandom r = JMetalRandom.getInstance();
         if (r.nextDouble() <= prob) {
-            boolean[] swapStage = new boolean[Instance.H];
-            for (int p = 0; p < Instance.H; p++) swapStage[p] = r.nextDouble() < 0.5;
+            boolean[] swapStage = new boolean[a.variables().size() / k];
+            for (int p = 0; p < swapStage.length; p++) swapStage[p] = r.nextDouble() < 0.5;
             for (int j = 0; j < a.variables().size(); j++) {
                 boolean swap = byStage ? swapStage[j / k] : r.nextDouble() < 0.5;
                 if (swap) {

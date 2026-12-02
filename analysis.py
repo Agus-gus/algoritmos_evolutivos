@@ -1,6 +1,7 @@
 """Métricas y estadística sobre out/fronts: hipervolumen, IGD+ (frente de referencia = no dominados de la unión),
 Shapiro-Wilk, Mann-Whitney / Kruskal-Wallis + Dunn(Holm), Vargha-Delaney A12.  pip install numpy pandas scipy scikit-posthocs"""
-import glob, os, itertools
+import glob, os, sys, itertools
+BASE = sys.argv[1] if len(sys.argv) > 1 else "out"   # carpeta con fronts/, p. ej. out/base
 import numpy as np, pandas as pd
 from scipy import stats
 import scikit_posthocs as sp
@@ -24,7 +25,7 @@ def a12(x, y):  # P(x > y) + 0.5 P(=)
     return ((x[:, None] > y[None]).sum() + 0.5 * (x[:, None] == y[None]).sum()) / (len(x) * len(y))
 
 fronts = {}
-for f in glob.glob("out/fronts/*_*_*.csv"):
+for f in glob.glob(os.path.join(BASE, "fronts", "*_*_*.csv")):
     alg, pen, run = os.path.basename(f)[:-4].split("_")
     d = pd.read_csv(f); d = d[d.v == 0]                       # solo factibles (R1)
     if len(d): fronts[(alg + "_" + pen, int(run))] = d[["f1", "f2"]].values
@@ -36,8 +37,8 @@ R = nd(norm(allp))
 rows = [dict(cfg=c, run=r, HV=hv2d(norm(P), ref), IGDp=igd_plus(norm(P), R), size=len(P)) for (c, r), P in fronts.items()]
 df = pd.DataFrame(rows)
 print(df.groupby("cfg")[["HV", "IGDp", "size"]].agg(["mean", "std"]).round(4))
-if os.path.exists("out/fronts/greedy.csv"):
-    g = pd.read_csv("out/fronts/greedy.csv")[["f1", "f2"]].values
+if os.path.exists(os.path.join(BASE, "fronts", "greedy.csv")):
+    g = pd.read_csv(os.path.join(BASE, "fronts", "greedy.csv"))[["f1", "f2"]].values
     print("greedy HV:", round(hv2d(norm(g), ref), 4), "| IGD+:", round(igd_plus(norm(g), R), 4))
 
 for metric in ("HV", "IGDp"):
