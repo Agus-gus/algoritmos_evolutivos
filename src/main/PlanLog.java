@@ -2,15 +2,19 @@ package uy.fing.ae;
 
 import java.io.IOException;
 import java.io.PrintWriter;
-import java.nio.file.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Locale;
+
 import uy.fing.ae.Simulator.*;
+import uy.fing.ae.Simulator.Result;
+import uy.fing.ae.Simulator.State;
 
 /**
  * Escribe, para cada paso ejecutado, qué se asignó a cada zona. Archivos en la carpeta de salida:
  *  plan.csv    t,dia,dow,turno,id_zona,camiones,recolectados,kg,distancia      (una fila por zona con camiones asignados)
  *  estado.csv  t,id_zona,contenedores,llenos,edad_max,exceso_tau               (estado de cada zona al final del paso)
- *  pasos.csv   t,dia,dow,turno,flota,camiones_usados,llenos,desbordados,v,distancia,exceso_tau,seg
+ *  pasos.csv   t,dia,dow,turno,flota,camiones_usados,llenos,desbordados,v,distancia,exceso_tau,seg,fase(warm|medido)
  */
 public final class PlanLog implements AutoCloseable {
     static final String[] DOW = {"lun", "mar", "mie", "jue", "vie", "sab", "dom"};
@@ -25,11 +29,11 @@ public final class PlanLog implements AutoCloseable {
         pasos = new PrintWriter(dir.resolve("pasos.csv").toFile(), "UTF-8");
         plan.println("t,dia,dow,turno,id_zona,camiones,recolectados,kg,distancia");
         estado.println("t,id_zona,contenedores,llenos,edad_max,exceso_tau");
-        pasos.println("t,dia,dow,turno,flota,camiones_usados,llenos,desbordados,v,distancia,exceso_tau,seg");
+        pasos.println("t,dia,dow,turno,flota,camiones_usados,llenos,desbordados,v,distancia,exceso_tau,seg,fase");
     }
 
     /** genes = plan ya reparado por Simulator.evaluate. @return {llenos, desbordados, v, distancia, exceso_tau} del paso. */
-    public double[] record(int t, Result r, int[] genes, State after, double secs) {
+    public double[] record(int t, Result r, int[] genes, State after, double secs, boolean warm) {
         int K = in.kMax, Z = in.nZones;
         int dia = t / Instance.H, turno = t % Instance.H + 1;
         String dow = DOW[(in.startDow + dia) % 7];
@@ -56,7 +60,7 @@ public final class PlanLog implements AutoCloseable {
             excTot += exc;
             estado.printf(Locale.ROOT, "%d,%d,%d,%d,%d,%.2f%n", t, in.zoneId[z], in.byZone[z].length, nFull[z], ageMax[z], exc);
         }
-        pasos.printf(Locale.ROOT, "%d,%d,%s,%d,%d,%d,%d,%d,%.0f,%.0f,%.2f,%.2f%n", t, dia, dow, turno, in.fleetAt(t), used, full, over, v, r.f2First, excTot, secs);
+        pasos.printf(Locale.ROOT, "%d,%d,%s,%d,%d,%d,%d,%d,%.0f,%.0f,%.2f,%.2f,%s%n", t, dia, dow, turno, in.fleetAt(t), used, full, over, v, r.f2First, excTot, secs, warm ? "warm" : "medido");
         return new double[]{full, over, v, r.f2First, excTot};
     }
 

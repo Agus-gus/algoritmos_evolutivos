@@ -9,9 +9,9 @@ import uy.fing.ae.Simulator.*;
 
 /**
  * Compara NSGA-II vs SPEA-2 y constrained-domination vs penalización suave sobre UN paso de planificación
- * (estado precalentado con el voraz). Uso: Experiment algs=nsga2+spea2 pens=cdom+soft cx=0.9 mut=1.0 swap=0.2 runs=30 evals=20000 warm=12 pop=100 tag=base out=out data=datos ... (+ claves de Scenario)
+ * (estado precalentado con el voraz). Uso: Experiment algs=nsga2+spea2 pens=cdom+soft cx=0.9 mut=1.0 swap=0.2 runs=30 evals=20000 warm=4(días) pop=100 tag=base out=out data=datos ... (+ claves de Scenario)
  * Escribe out/<tag>/fronts/<alg>_<pen>_<run>.csv (f1,f2,v re-evaluados), greedy.csv y out/<tag>/times.csv
- * El paso planificado es t0 = warm (p. ej. warm=12 -> lunes de la 2ª semana si startDow=0 y 12 turnos = 4 días: ajustar).
+ * Con warm=D días, el paso planificado es el primero tras el calentamiento y cae en startDow (por defecto lunes).
  */
 public class Experiment {
     /** pens=cdom+soft (por defecto ambas) */
@@ -25,7 +25,8 @@ public class Experiment {
     public static void main(String[] args) throws Exception {
         Map<String, String> a = Scenario.parse(args);
         int runs = Integer.parseInt(a.getOrDefault("runs", "30")), evals = Integer.parseInt(a.getOrDefault("evals", "20000"));
-        int warm = Integer.parseInt(a.getOrDefault("warm", "12")), pop = Integer.parseInt(a.getOrDefault("pop", "100"));
+        a.putIfAbsent("warm", "4");                      // días de calentamiento voraz (como en RollingHorizon)
+        int warm = Integer.parseInt(a.get("warm")) * Instance.H, pop = Integer.parseInt(a.getOrDefault("pop", "100"));
         String tag = a.getOrDefault("tag", "base"), out = a.getOrDefault("out", "out");
         Solver.configure(a);
         Instance in = Scenario.build(a);

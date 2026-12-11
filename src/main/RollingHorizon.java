@@ -18,6 +18,7 @@ public class RollingHorizon {
         int pop = Integer.parseInt(a.getOrDefault("pop", "100")), reps = alg.equals("greedy") ? 1 : Integer.parseInt(a.getOrDefault("reps", "1"));
         long seed0 = Long.parseLong(a.getOrDefault("seed", "1"));
         boolean soft = a.getOrDefault("pen", "cdom").equals("soft");
+        int warmDays = Integer.parseInt(a.getOrDefault("warm", "0"));
         Solver.configure(a);
         Instance in = Scenario.build(a);
         Simulator sim = new Simulator(in);
@@ -34,8 +35,11 @@ public class RollingHorizon {
                     List<IntegerSolution> front = Solver.run(alg, p, in, pop, evals);
                     return Solver.pick(front, sim, in, st, t);
                 };
-            RollingCore.Metrics m = RollingCore.run(in, sim, planner, steps, Path.of(out, tag, alg + "_s" + seed));
-            RollingCore.appendSummary(Path.of(out, "rolling_summary.csv"), alg, seed, scen, in, m);
+            RollingCore.Planner greedy = (st, t, prev) -> Greedy.plan(sim, in, st, t);
+            // warmplan=self: el calentamiento lo decide el propio MOEA (sensibilidad: el estado inicial deja de ser "forma voraz")
+            RollingCore.Planner warmPl = "self".equals(a.get("warmplan")) ? planner : greedy;
+            RollingCore.Metrics m = RollingCore.run(in, sim, planner, warmPl, warmDays * Instance.H, steps, Path.of(out, tag, alg + "_s" + seed));
+            RollingCore.appendSummary(Path.of(out, "rolling_summary.csv"), alg, seed, scen, in, m, warmDays);
             System.out.printf(Locale.ROOT, "%s seed=%d: horas-llenas=%.0f desbordes=%.0f v=%.0f dist=%.0f cpu=%.0fs (max paso %.1fs)%n",
                               alg, seed, m.horas, m.desbordes, m.v, m.dist, m.cpu, m.maxStep);
         }

@@ -10,10 +10,11 @@ public class GreedyBaseline {
         Map<String, String> a = Scenario.parse(args);
         Instance in = Scenario.build(a);
         Simulator sim = new Simulator(in);
-        int steps = Integer.parseInt(a.getOrDefault("days", "7")) * Instance.H;
+        int steps = Integer.parseInt(a.getOrDefault("days", "7")) * Instance.H, warmDays = Integer.parseInt(a.getOrDefault("warm", "0"));
         String out = a.getOrDefault("out", "out"), tag = a.getOrDefault("tag", "base");
-        RollingCore.Metrics m = RollingCore.run(in, sim, (st, t, prev) -> Greedy.plan(sim, in, st, t), steps, Path.of(out, tag, "greedy"));
-        RollingCore.appendSummary(Path.of(out, "rolling_summary.csv"), "greedy", 0, tag + " | " + Scenario.describe(a), in, m);
+        RollingCore.Planner g = (st, t, prev) -> Greedy.plan(sim, in, st, t);
+        RollingCore.Metrics m = RollingCore.run(in, sim, g, g, warmDays * Instance.H, steps, Path.of(out, tag, "greedy"));
+        RollingCore.appendSummary(Path.of(out, "rolling_summary.csv"), "greedy", 0, tag + " | " + Scenario.describe(a), in, m, warmDays);
         System.out.printf(Locale.ROOT, "greedy %d pasos: horas-llenas=%.0f exceso-tau=%.1f desbordes(cont-turno)=%.0f v=%.0f distancia=%.0f cpu=%.1fs llenos-final=%d%n",
                           steps, m.horas, m.exceso, m.desbordes, m.v, m.dist, m.cpu, m.llenosFinal);
         System.out.println("detalle en " + Path.of(out, tag, "greedy"));
