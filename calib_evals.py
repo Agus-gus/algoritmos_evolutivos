@@ -1,5 +1,7 @@
-import glob, numpy as np, pandas as pd
+import sys, glob, numpy as np, pandas as pd
 from pathlib import Path
+
+tags = sys.argv[1:] or sorted({Path(p).parts[1] for p in glob.glob("out/*/fronts/nsga2_cdom_*.csv")})
 
 def nd(P):
     P = np.unique(P, axis=0)
@@ -11,15 +13,15 @@ def hv(P, ref):
         h += (ref[0] - x) * (prev - y); prev = y
     return h
 
-F = {}
-for f in glob.glob("out/ev*/fronts/nsga2_cdom_*.csv"):
-    d = pd.read_csv(f); d = d[d.v == 0]                 # solo soluciones factibles (R1)
-    F[f] = (Path(f).parts[1], d[["f1", "f2"]].values)
+F = []
+for tag in tags:
+    for f in glob.glob(f"out/{tag}/fronts/nsga2_cdom_*.csv"):
+        d = pd.read_csv(f); d = d[d.v == 0]
+        F.append((tag, d[["f1", "f2"]].values))
 
-allp = np.vstack([P for _, P in F.values()]); lo, hi = allp.min(0), allp.max(0)
+allp = np.vstack([P for _, P in F]); lo, hi = allp.min(0), allp.max(0)
 res = {}
-for tag, P in F.values():
+for tag, P in F:
     res.setdefault(tag, []).append(hv((P - lo) / (hi - lo), (1.1, 1.1)))
-
-for tag, v in sorted(res.items(), key=lambda kv: int(kv[0][2:])):   # orden numérico: ev2000, ev5000, ev10000, ...
-    print(f"{tag:8s} HV medio = {np.mean(v):.4f}   sd = {np.std(v):.4f}")
+for tag in tags:
+    print(f"{tag:10s} HV medio = {np.mean(res[tag]):.4f}   sd = {np.std(res[tag]):.4f}")

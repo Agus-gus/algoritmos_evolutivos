@@ -24,19 +24,22 @@ def a12(x, y):  # P(x > y) + 0.5 P(=)
     x, y = np.asarray(x), np.asarray(y)
     return ((x[:, None] > y[None]).sum() + 0.5 * (x[:, None] == y[None]).sum()) / (len(x) * len(y))
 
-fronts = {}
+fronts = {}; meta = {}
+TODAS = len(sys.argv) > 2 and sys.argv[2] == "todas"
 for f in glob.glob(os.path.join(BASE, "fronts", "*_*_*.csv")):
     alg, pen, run = os.path.basename(f)[:-4].split("_")
-    d = pd.read_csv(f); d = d[d.v == 0]                       # solo factibles (R1)
+    d = pd.read_csv(f); ntot, nfeas = len(d), int((d.v == 0).sum())
+    if not TODAS: d = d[d.v == 0]                             # solo factibles (R1); "python analysis.py carpeta todas" incluye las infactibles
+    meta[(alg + "_" + pen, int(run))] = (ntot, nfeas)
     if len(d): fronts[(alg + "_" + pen, int(run))] = d[["f1", "f2"]].values
 allp = np.vstack(list(fronts.values()))
 lo, hi = allp.min(0), allp.max(0)
 norm = lambda P: (P - lo) / (hi - lo + 1e-12)
 ref = np.ones(2) * 1.1
 R = nd(norm(allp))
-rows = [dict(cfg=c, run=r, HV=hv2d(norm(P), ref), IGDp=igd_plus(norm(P), R), size=len(P)) for (c, r), P in fronts.items()]
+rows = [dict(cfg=c, run=r, HV=hv2d(norm(P), ref), IGDp=igd_plus(norm(P), R), size=len(P), pct_factibles=100.0 * meta[(c, r)][1] / max(1, meta[(c, r)][0])) for (c, r), P in fronts.items()]
 df = pd.DataFrame(rows)
-print(df.groupby("cfg")[["HV", "IGDp", "size"]].agg(["mean", "std"]).round(4))
+print(df.groupby("cfg")[["HV", "IGDp", "size", "pct_factibles"]].agg(["mean", "std"]).round(4))
 if os.path.exists(os.path.join(BASE, "fronts", "greedy.csv")):
     g = pd.read_csv(os.path.join(BASE, "fronts", "greedy.csv"))[["f1", "f2"]].values
     print("greedy HV:", round(hv2d(norm(g), ref), 4), "| IGD+:", round(igd_plus(norm(g), R), 4))
