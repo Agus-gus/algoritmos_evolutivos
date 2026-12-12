@@ -7,7 +7,7 @@ $MUT    = 2
 $TAU    = 0.10
 $LAM    = 1
 $E_PASO = 40000     # Experiment (un paso)
-$E_ROLL = 10000     # semana rodante  (PROVISORIO hasta E2)
+$E_ROLL = 35000     # semana rodante  (PROVISORIO hasta E2) / el experimento anterior nos dice que 35000 es el correcto (mirar gemini)
 $WARM   = 14         # días de calentamiento voraz común (CONFIRMAR con E1)
 
 # cadena común: TIENE que ser idéntica en voraz y MOEA de una misma comparación

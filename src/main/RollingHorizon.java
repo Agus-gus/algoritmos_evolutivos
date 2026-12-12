@@ -23,7 +23,7 @@ public class RollingHorizon {
         Instance in = Scenario.build(a);
         Simulator sim = new Simulator(in);
         int steps = days * Instance.H;
-        String scen = tag + " | pen=" + (soft ? "soft" : "cdom") + " evals=" + evals + " pop=" + pop + " | " + Scenario.describe(a);
+        String scen = tag + " | pen=" + (soft ? "soft" : "cdom") + " evals=" + evals + " pop=" + pop + " pick=" + Solver.PICK + " | " + Scenario.describe(a);
         for (int rep = 0; rep < reps; rep++) {
             long seed = seed0 + rep;
             JMetalRandom.getInstance().setSeed(seed);
