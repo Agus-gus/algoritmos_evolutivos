@@ -130,13 +130,28 @@ $COMUN = "data=datos init=levantes tau=$TAU lambda=$LAM mut=$MUT warm=$WARM"
 function rh($alg, $pen, $seed, $reps, $outdir, $tag, $extra) {
   ae RollingHorizon "alg=$alg pen=$pen days=7 evals=$E_ROLL reps=$reps seed=$seed out=$outdir tag=$tag $COMUN $extra"
 }
+
+# atajo para el GA mono-objetivo (E9):  mr <f1|sum> <seed> <reps> <carpeta_out> <tag> "<claves extra>"
+function mr($mode, $seed, $reps, $outdir, $tag, $extra) {
+  ae MonoRolling "mono=$mode days=7 evals=$E_ROLL reps=$reps seed=$seed out=$outdir tag=$tag $COMUN $extra"
+}
 ```
 
 ---
 
 ## 5. Experimentos
 
-Orden recomendado: **E0 → E1 → E2 → (E3, E2b opcionales) → E4 → E5 → E6 → E7 → E8**; E9 y E10 requieren código nuevo.
+Orden recomendado: **E0 → E1 → E2 → (E3, E2b opcionales) → E4 → E5 → E6 → E7 → E8 → E9**. E10 no se hace (ver al final).
+
+### Cómo sumar una configuración a un experimento ya corrido (sin repetir los anteriores)
+
+Los análisis (`analysis.py`, `analysis_rolling.py`) **recalculan todo a partir de los archivos que hay en la carpeta**, así que una configuración nueva se suma sin volver a correr las anteriores, con tres condiciones:
+
+1. **Mismo problema:** exactamente las mismas claves (`$COMUN`, escenario, `warm`) y el mismo código de evaluación que cuando corrieron las anteriores. `MonoExperiment` lo verifica solo: compara el plan voraz con el guardado en `greedy.csv` y aborta si no coincide.
+2. **Misma carpeta y nombre de archivo con el patrón `alg_pen_corrida.csv`** (para frentes de `Experiment`) o el mismo `tag` y `$COMUN` (para la semana rodante, así el grupo coincide con el del voraz).
+3. **Volver a correr el análisis** (no los experimentos): la normalización de HV e IGD+ usa todos los frentes de la carpeta, así que los valores absolutos de las configuraciones viejas cambian un poco al sumar una nueva. Reportá siempre la tabla final recalculada con todas.
+
+Solo habría que repetir los experimentos viejos si cambia algo que afecta sus resultados (operadores, función de evaluación, datos).
 
 ### E0 — Compilar, validar y separar los resultados de calibración
 
@@ -369,13 +384,55 @@ foreach ($t in 0.05,0.10,0.20) { foreach ($l in 0,1,5) {
 
 **Tiempo:** el voraz son segundos; el bloque sintético ≈ 1 h.
 
-### E9 — Mono-objetivo contra MOEA *(falta código)*
+### E9 — Mono-objetivo contra MOEA
 
-**Qué hace falta:** un GA mono-objetivo (por ejemplo `GenerationalGeneticAlgorithm` de jMetal) que minimice f1 (con f2 como desempate o como suma ponderada normalizada), con los mismos operadores y presupuesto. Se compara el plan que elige contra el punto que elige NSGA-II en E5, en horas llenas y distancia. Si querés, lo implemento a continuación.
+**Objetivo (informe, sección V):** ver qué aporta optimizar dos objetivos con un frente de Pareto frente a un GA que optimiza uno solo.
 
-### E10 — Escalabilidad por CCZ *(falta código)*
+**Implementación:** GA generacional propio (`MonoGA`, sin jMetal), con los mismos operadores, la misma función de evaluación y el mismo presupuesto de evaluaciones que NSGA-II / SPEA-2; elitismo de 1, torneo binario y R1 por factibilidad (menor violación gana). Dos variantes:
 
-**Qué hace falta:** subinstancias por grupos de zonas o municipios (por ejemplo 1, 2, 4 y todos) con flota proporcional. Se mide tiempo por evaluación, tiempo por paso y calidad (HV o horas llenas) en función del tamaño.
+| Modo | Qué minimiza |
+|---|---|
+| `mono=f1` | Solo las horas llenas (ignora la distancia) |
+| `mono=sum` (`w=0.5`) | (1 − w)·f1/f1_voraz + w·f2/f2_voraz: suma ponderada normalizada con el plan voraz de ese paso como referencia |
+
+**E9a — Un paso** (se suma a la carpeta de E4 del escenario normal, con **las mismas claves que E4**):
+
+```powershell
+ae MonoExperiment "mono=f1+sum w=0.5 runs=30 evals=$E_PASO tag=paso_normal $COMUN demand=1 fleet=1"
+python analysis.py out/paso_normal
+```
+
+Cada corrida deja un solo punto (f1, f2, v) en `fronts/mono_f1_<n>.csv` o `mono_sum_<n>.csv`, y `analysis.py` lo trata como una configuración más (`mono_f1`, `mono_sum`): HV, IGD+ y las pruebas por pares. Un punto cubre mucho menos área que un frente, así que el hipervolumen va a ser menor casi por construcción; lo informativo es **dónde cae** ese punto respecto del frente y del voraz. **Tiempo:** ≈ 40 min por modo.
+
+**E9b — Semana rodante** (mismas semillas que E5b, 30 repeticiones por modo; cuatro terminales por modo):
+
+```powershell
+mr f1  1 8 out_m_f1_0 final ""
+mr f1  9 8 out_m_f1_1 final ""
+mr f1 17 7 out_m_f1_2 final ""
+mr f1 24 7 out_m_f1_3 final ""
+# igual con "sum" y carpetas out_m_sum_0..3
+
+python -c "import pandas as pd,glob; pd.concat(map(pd.read_csv, glob.glob('out_*/rolling_summary.csv'))).to_csv('rolling_final.csv', index=False)"
+python analysis_rolling.py rolling_final.csv final
+```
+
+Las filas `mono_f1` y `mono_sum` entran en el mismo grupo que el voraz y los MOEA siempre que `$COMUN` sea idéntico al de E5b. **Tiempo:** unas 1,6 h de CPU por modo (≈ 25 min con 4 procesos).
+
+**Cómo leerlo:** compará `horas_llenas` **y** `dist_total` contra NSGA-II con `pick=eps` (que elige menor f1 con distancia ≤ la del voraz). `mono=f1` debería lograr horas iguales o menores a costa de más distancia; `mono=sum` depende del peso w, que es fijo y a priori, justo lo que el informe dice que un MOEA evita. Si el MOEA con `pick=eps` iguala las horas del mono-objetivo sin pasarse de distancia, queda mostrado el valor del enfoque multiobjetivo. Como el GA es de elaboración propia y su aptitud usa el plan voraz como referencia, declaralo en el informe.
+
+### E10 — Escalabilidad por CCZ *(no se hace)*
+
+Se deja como trabajo futuro y se declara en las limitaciones. Como aproximación sin código nuevo se puede mostrar cómo crece el tiempo con el tamaño usando instancias sintéticas (la de tamaño real sale de E5):
+
+```powershell
+foreach ($n in 500,1000,2000,5000) {
+  ae RollingHorizon "alg=nsga2 days=2 evals=$E_ROLL reps=3 n=$n z=$([int]($n/150)) tag=esc_n$n mut=$MUT warm=4"
+}
+python -c "import pandas as pd; d=pd.read_csv('out/rolling_summary.csv'); d['tag']=d.escenario.str.split(' | ',regex=False).str[0]; d=d[d.tag.str.startswith('esc_')]; d['seg_por_paso']=d.cpu_s/d.pasos; print(d.groupby('tag').seg_por_paso.agg(['mean','std']).round(2))"
+```
+
+No es una escalabilidad por CCZ (subinstancias reales con flota proporcional), solo del tiempo por paso con el número de contenedores.
 
 ---
 
@@ -394,7 +451,8 @@ Estimación con ≈ 1,9 ms por evaluación (medido en una instancia sintética d
 | E7a ventana | 30 | ≈ 3,7 h | ≈ 55 min |
 | E7b calentamiento propio | 10 | ≈ 2,2 h | ≈ 35 min |
 | E8 sensibilidad | ≈ 70 + 45 | ≈ 1 h | ≈ 15 min |
-| **Total** | | **≈ 32 h** | **≈ 8 h** |
+| E9 mono-objetivo (un paso + semana) | 60 + 60 | ≈ 4,4 h | ≈ 1,2 h |
+| **Total** | | **≈ 36 h** | **≈ 9 h** |
 
 Si E2 baja `E_ROLL` a 5.000, los experimentos de semana rodante se reducen a la mitad.
 
@@ -408,10 +466,10 @@ Si E2 baja `E_ROLL` a 5.000, los experimentos de semana rodante se reducen a la 
 | Escenarios: día normal / pico, flota nominal / reducida | E4, E6 |
 | Variación de g, τ, λ en sintéticas | E8 |
 | Variación de ω_b | No cubierto (declarar) |
-| Subinstancias por CCZ para escalabilidad | E10 (falta código) |
+| Subinstancias por CCZ para escalabilidad | No se hace (se declara); aproximación con sintéticas en E10 |
 | Baseline voraz | E4 (punto de referencia), E5, E6 |
 | NSGA-II contra SPEA-2 | E4, E5 |
-| Mono-objetivo contra MOEA | E9 (falta código) |
+| Mono-objetivo contra MOEA | E9 |
 | Penalización suave contra constrained-domination | E4, E5 |
 | Hipervolumen, IGD+ | E4 (`analysis.py`) |
 | Desbordes, violaciones R1, distancia, tiempo de CPU | E5, E6 (`analysis_rolling.py`) y `times.csv` de E4 |
@@ -430,5 +488,7 @@ Si E2 baja `E_ROLL` a 5.000, los experimentos de semana rodante se reducen a la 
 - El fin de semana se modela igual que un día laborable hasta contar con datos reales.
 - El calentamiento lo hace el voraz (E7b acota el sesgo).
 - ω_b (influencia por barrio) no está modelado: se usa ω = 1.
+- No se estudió la escalabilidad por CCZ (solo una aproximación con instancias sintéticas).
+- El GA mono-objetivo es de elaboración propia (mismos operadores y presupuesto que los MOEA, no el de jMetal).
 - El modelo es discreto por zona: no ordena visitas ni calcula tiempos de viaje; la distancia al sitio de disposición es un proxy.
 - Generación determinista, flota homogénea y una carga por camión y turno (supuestos del informe).

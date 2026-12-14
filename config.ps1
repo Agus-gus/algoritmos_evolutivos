@@ -17,3 +17,8 @@ $COMUN = "data=datos init=levantes tau=$TAU lambda=$LAM mut=$MUT warm=$WARM"
 function rh($alg, $pen, $seed, $reps, $outdir, $tag, $extra) {
   ae RollingHorizon "alg=$alg pen=$pen days=7 evals=$E_ROLL reps=$reps seed=$seed out=$outdir tag=$tag $COMUN $extra"
 }
+
+# atajo para el GA mono-objetivo (E9):  mr <f1|sum> <seed> <reps> <carpeta_out> <tag> "<claves extra>"
+function mr($mode, $seed, $reps, $outdir, $tag, $extra) {
+  ae MonoRolling "mono=$mode days=7 evals=$E_ROLL reps=$reps seed=$seed out=$outdir tag=$tag $COMUN $extra"
+}

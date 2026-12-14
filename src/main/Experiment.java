@@ -1,11 +1,19 @@
 package uy.fing.ae;
 
 import java.io.PrintWriter;
-import java.nio.file.*;
-import java.util.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
 import org.uma.jmetal.solution.integersolution.IntegerSolution;
 import org.uma.jmetal.util.pseudorandom.JMetalRandom;
+
 import uy.fing.ae.Simulator.*;
+import uy.fing.ae.Simulator.Result;
+import uy.fing.ae.Simulator.State;
 
 /**
  * Compara NSGA-II vs SPEA-2 y constrained-domination vs penalización suave sobre UN paso de planificación
@@ -38,8 +46,10 @@ public class Experiment {
         Files.createDirectories(base.resolve("fronts"));
         Result g = sim.evaluate(st, t0, Greedy.plan(sim, in, st, t0), false);
         try (PrintWriter w = new PrintWriter(base.resolve("fronts/greedy.csv").toFile())) { w.println("f1,f2,v"); w.printf(Locale.ROOT, "%f,%f,%f%n", g.f1, g.f2, g.v); }
-        try (PrintWriter times = new PrintWriter(base.resolve("times.csv").toFile())) {
-            times.println("alg,pen,run,seconds");
+        Path tp = base.resolve("times.csv");
+        boolean freshTimes = !Files.exists(tp);
+        try (PrintWriter times = new PrintWriter(Files.newBufferedWriter(tp, StandardOpenOption.CREATE, StandardOpenOption.APPEND))) {
+            if (freshTimes) times.println("alg,pen,run,seconds");
             for (String alg : a.getOrDefault("algs", "nsga2+spea2").split("\\+"))
                 for (boolean soft : pens(a))
                     for (int run = 0; run < runs; run++) {
