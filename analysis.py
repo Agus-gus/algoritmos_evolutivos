@@ -6,9 +6,12 @@ import numpy as np, pandas as pd
 from scipy import stats
 import scikit_posthocs as sp
 
-def nd(P):  # no dominados (minimización)
+def nd(P):  # no dominados en 2D (minimización), O(n log n)
     P = np.unique(P, axis=0)
-    keep = [i for i, p in enumerate(P) if not any((q <= p).all() and (q < p).any() for q in P)]
+    keep, best = [], np.inf
+    for i in range(len(P)):
+        if P[i, 1] < best:
+            keep.append(i); best = P[i, 1]
     return P[keep]
 
 def hv2d(P, ref):

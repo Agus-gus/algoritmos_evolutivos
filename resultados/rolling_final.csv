@@ -1,0 +1,141 @@
+alg,seed,escenario,pasos,window,warm_dias,horas_llenas,exceso_tau,f1_real,desbordes,v_total,dist_total,cpu_s,max_paso_s,llenos_final
+nsga2,1,est_pico | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1.2 fleet=1 mut=2,21,3,14,99936,3629.9,128975,0,0,5732702,249.49,13.17,429
+nsga2,2,est_pico | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1.2 fleet=1 mut=2,21,3,14,105864,3905.2,137106,0,0,5716303,238.24,12.13,477
+nsga2,3,est_pico | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1.2 fleet=1 mut=2,21,3,14,106912,4014.4,139027,0,0,5714769,240.4,12.11,509
+nsga2,4,est_pico | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1.2 fleet=1 mut=2,21,3,14,100944,3711.6,130637,0,0,5707195,242.13,12.26,456
+nsga2,5,est_pico | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1.2 fleet=1 mut=2,21,3,14,103936,3887.2,135034,0,0,5706148,247.31,15.64,471
+nsga2,6,est_pico | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1.2 fleet=1 mut=2,21,3,14,109352,4181.3,142802,0,0,5657617,240.92,12.57,625
+nsga2,7,est_pico | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1.2 fleet=1 mut=2,21,3,14,104808,3925.8,136214,0,0,5688421,255.12,16.66,421
+nsga2,8,est_pico | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1.2 fleet=1 mut=2,21,3,14,108240,4150.5,141444,0,0,5686265,249.34,13.14,427
+nsga2,9,est_pico | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1.2 fleet=1 mut=2,21,3,14,102672,3595.9,131439,0,0,5705924,246.36,12.62,472
+nsga2,10,est_pico | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1.2 fleet=1 mut=2,21,3,14,108576,4285.2,142858,0,0,5688959,241.57,12.0,529
+nsga2,1,est_picored | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1.2 fleet=0.8 mut=2,21,3,14,439304,35676.1,724713,432,727,4522586,341.0,17.38,2498
+nsga2,2,est_picored | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1.2 fleet=0.8 mut=2,21,3,14,441392,36017.4,729531,408,692,4553358,348.68,17.98,2544
+nsga2,3,est_picored | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1.2 fleet=0.8 mut=2,21,3,14,443520,36224.2,733314,447,731,4527215,339.27,17.07,2559
+nsga2,4,est_picored | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1.2 fleet=0.8 mut=2,21,3,14,440416,35900.5,727620,417,699,4552715,341.92,17.21,2543
+nsga2,5,est_picored | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1.2 fleet=0.8 mut=2,21,3,14,441848,35833.5,728516,443,737,4538142,343.67,17.25,2477
+nsga2,6,est_picored | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1.2 fleet=0.8 mut=2,21,3,14,441016,35955.0,728656,418,707,4541568,350.52,17.86,2501
+nsga2,7,est_picored | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1.2 fleet=0.8 mut=2,21,3,14,440824,35918.8,728174,431,713,4525212,347.73,17.58,2476
+nsga2,8,est_picored | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1.2 fleet=0.8 mut=2,21,3,14,440304,35829.0,726936,403,687,4537422,344.43,17.39,2471
+nsga2,9,est_picored | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1.2 fleet=0.8 mut=2,21,3,14,439600,35758.6,725669,439,720,4535986,346.89,17.55,2481
+nsga2,10,est_picored | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1.2 fleet=0.8 mut=2,21,3,14,441096,35909.2,728370,400,685,4556324,348.68,17.64,2541
+nsga2,1,est_reducida | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1 fleet=0.8 mut=2,21,3,14,218200,12801.5,320612,17,76,4554350,254.25,12.9,1220
+nsga2,2,est_reducida | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1 fleet=0.8 mut=2,21,3,14,223224,13528.2,331450,16,75,4514831,255.22,12.85,1440
+nsga2,3,est_reducida | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1 fleet=0.8 mut=2,21,3,14,217616,12857.9,320479,16,75,4519685,253.52,12.58,1348
+nsga2,4,est_reducida | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1 fleet=0.8 mut=2,21,3,14,224064,13472.1,331841,20,79,4538443,252.64,12.68,1321
+nsga2,5,est_reducida | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1 fleet=0.8 mut=2,21,3,14,220712,13135.2,325794,20,79,4497323,252.77,12.75,1381
+nsga2,6,est_reducida | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1 fleet=0.8 mut=2,21,3,14,215088,12637.0,316184,18,77,4555481,252.98,13.07,1250
+nsga2,7,est_reducida | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1 fleet=0.8 mut=2,21,3,14,226344,13740.9,336271,15,74,4509809,258.04,13.19,1418
+nsga2,8,est_reducida | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1 fleet=0.8 mut=2,21,3,14,222888,13135.9,327975,21,80,4542758,253.98,13.02,1308
+nsga2,9,est_reducida | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1 fleet=0.8 mut=2,21,3,14,220760,12993.7,324710,15,74,4554047,256.88,13.13,1365
+nsga2,10,est_reducida | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1 fleet=0.8 mut=2,21,3,14,225976,13705.7,335622,25,84,4507571,260.86,15.73,1334
+greedy,0,final | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,28920,611.5,33812,0,0,5782617,0.02,0.0,99
+greedy,0,est_pico | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1.2 fleet=1 mut=2,21,3,14,106440,4110.0,139320,108,1517,5705377,0.02,0.0,469
+greedy,0,est_picored | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1.2 fleet=0.8 mut=2,21,3,14,422112,32456.3,681762,5499,78479,4630305,0.02,0.0,2487
+greedy,0,est_reducida | data=datos init=levantes tau=0.1 lambda=1 warm=14 demand=1 fleet=0.8 mut=2,21,3,14,184464,9879.6,263501,1125,18372,4582996,0.02,0.0,1000
+nsga2,1,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,15184,57.7,15646,3,3,5308101,218.91,15.42,66
+nsga2,2,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,15016,54.4,15451,0,0,5387370,219.18,11.89,57
+nsga2,3,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,15184,53.2,15610,2,2,5333691,216.49,11.33,71
+nsga2,4,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,16504,52.1,16921,5,7,5298520,225.1,11.45,65
+nsga2,5,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,17632,98.0,18416,5,6,5185903,236.26,13.83,129
+nsga2,6,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,14880,49.8,15278,9,9,5323372,242.93,14.8,47
+nsga2,7,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,15376,59.1,15849,0,0,5350183,220.68,12.97,49
+nsga2,8,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,15256,68.4,15803,4,5,5336716,187.34,10.95,62
+nsga2,9,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,15024,49.2,15418,4,5,5321865,216.36,16.6,45
+nsga2,10,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,16056,88.7,16766,0,0,5473600,221.71,11.75,76
+nsga2,11,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,17192,70.1,17753,4,5,5369803,218.71,11.83,66
+nsga2,12,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,15696,78.6,16325,2,2,5220600,219.2,11.26,71
+nsga2,13,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,15856,54.9,16295,4,4,5283631,230.66,11.9,76
+nsga2,14,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,15216,54.8,15654,1,1,5312857,241.73,14.83,55
+nsga2,15,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,15352,62.2,15850,10,11,5261751,219.09,12.12,66
+nsga2,16,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,16848,72.8,17430,3,3,5214142,189.59,10.93,90
+nsga2,17,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,17848,70.6,18413,2,2,5232030,219.39,15.08,73
+nsga2,18,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,16896,79.5,17532,3,3,5313598,223.37,11.61,80
+nsga2,19,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,16616,74.6,17213,6,6,5349848,218.99,11.45,80
+nsga2,20,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,15720,58.4,16187,2,2,5373739,222.9,11.97,62
+nsga2,21,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,15704,54.8,16142,4,4,5336800,237.98,14.35,97
+nsga2,22,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,14712,73.3,15298,3,3,5234597,236.3,13.82,71
+nsga2,23,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,15632,62.5,16132,5,5,5216417,217.87,12.57,88
+nsga2,24,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,15168,46.2,15538,2,2,5270940,212.98,12.16,73
+nsga2,25,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,15904,62.9,16407,1,1,5292902,221.39,11.74,67
+nsga2,26,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,14728,44.9,15087,4,4,5396357,215.82,11.05,60
+nsga2,27,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,16704,86.8,17398,0,0,5362130,225.03,11.74,54
+nsga2,28,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,16280,78.3,16906,0,0,5354348,238.28,14.13,53
+nsga2,29,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,16528,78.1,17153,0,0,5333450,242.44,14.27,64
+nsga2,30,final | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,15688,46.2,16058,2,2,5412427,218.71,13.0,80
+greedy,0,piloto | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,28920,611.5,33812,0,0,5782617,0.02,0.0,99
+nsga2,1,piloto | pen=cdom evals=35000 pop=100 | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,18920,114.0,19832,4,4,5091508,190.0,10.68,79
+nsga2,2,piloto | pen=cdom evals=35000 pop=100 | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,23328,164.7,24646,3,3,5154150,205.95,12.26,72
+nsga2,3,piloto | pen=cdom evals=35000 pop=100 | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,23176,161.7,24470,8,12,5005156,197.91,10.21,103
+spea2,1,piloto | pen=soft evals=35000 pop=100 | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,41208,549.8,45606,0,0,4811989,353.34,18.4,179
+spea2,2,piloto | pen=soft evals=35000 pop=100 | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,42608,589.4,47323,0,0,4758601,364.55,22.68,210
+spea2,3,piloto | pen=soft evals=35000 pop=100 | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,43384,682.6,48845,0,0,4768262,341.96,18.54,218
+greedy,0,piloto2 | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,28920,611.5,33812,0,0,5782617,0.03,0.0,99
+nsga2,1,piloto2 | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,15184,57.7,15646,3,3,5308101,192.08,10.49,66
+nsga2,2,piloto2 | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,15016,54.4,15451,0,0,5387370,188.35,9.78,57
+nsga2,3,piloto2 | pen=cdom evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,15184,53.2,15610,2,2,5333691,187.18,9.46,71
+spea2,1,piloto2 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,18184,79.5,18820,0,0,5359261,332.61,17.57,71
+spea2,2,piloto2 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,19760,137.1,20857,0,0,5299711,324.41,16.32,81
+spea2,3,piloto2 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,17976,64.5,18492,0,0,5337044,315.98,15.96,107
+spea2,1,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,18184,79.5,18820,0,0,5359261,435.63,30.58,71
+spea2,2,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,19760,137.1,20857,0,0,5299711,420.62,21.89,81
+spea2,3,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,17976,64.5,18492,0,0,5337044,419.25,21.82,107
+spea2,4,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,17360,95.0,18120,0,0,5300042,415.49,21.39,74
+spea2,5,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,19112,135.2,20194,0,0,5323439,415.19,21.63,77
+spea2,6,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,17888,113.1,18793,0,0,5310920,414.0,20.65,70
+spea2,7,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,17160,54.6,17597,0,0,5316068,451.63,29.77,68
+spea2,8,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,16768,67.6,17309,0,0,5314679,337.35,19.54,66
+spea2,9,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,17800,78.5,18428,0,0,5402999,436.94,30.72,71
+spea2,10,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,18176,79.1,18809,0,0,5355037,423.74,22.18,82
+spea2,11,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,17504,86.0,18192,0,0,5308484,420.63,21.33,87
+spea2,12,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,18016,88.8,18726,0,0,5350468,421.35,21.89,72
+spea2,13,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,17560,68.0,18104,0,0,5391888,419.82,21.99,66
+spea2,14,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,17152,77.5,17772,0,0,5355985,417.88,21.5,75
+spea2,15,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,18392,105.0,19232,0,0,5385347,453.56,28.35,68
+spea2,16,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,20376,121.5,21348,0,0,5307697,342.14,19.33,68
+spea2,17,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,17344,85.6,18029,0,0,5304582,423.07,26.32,79
+spea2,18,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,18600,107.4,19459,0,0,5339129,415.72,21.75,87
+spea2,19,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,18616,101.2,19426,0,0,5397507,416.52,21.27,70
+spea2,20,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,18032,109.6,18909,0,0,5309657,411.29,20.38,68
+spea2,21,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,19032,123.9,20023,0,0,5341701,414.9,22.57,87
+spea2,22,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,19168,112.4,20067,0,0,5412402,414.75,20.74,74
+spea2,23,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,18408,104.9,19247,0,0,5319769,448.87,28.21,95
+spea2,24,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,18672,92.1,19409,0,0,5341805,426.64,22.39,85
+spea2,25,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,18672,109.4,19547,0,0,5374333,419.95,22.45,54
+spea2,26,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,17888,107.9,18751,0,0,5303978,413.8,21.14,70
+spea2,27,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,19040,81.1,19689,0,0,5341521,418.08,22.02,71
+spea2,28,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,19192,114.5,20108,0,0,5417765,418.17,21.7,64
+spea2,29,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,16704,88.5,17412,0,0,5296455,409.84,21.17,54
+spea2,30,final | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 warm=14 mut=2,21,3,14,18288,79.9,18927,0,0,5376191,450.2,27.55,91
+nsga2,1,vent_w1 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=1 warm=14 mut=2,21,1,14,15200,100.1,16001,0,0,5463822,79.82,5.43,41
+nsga2,2,vent_w1 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=1 warm=14 mut=2,21,1,14,15472,104.6,16309,0,0,5427259,82.48,4.3,47
+nsga2,3,vent_w1 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=1 warm=14 mut=2,21,1,14,16832,151.7,18046,0,0,5451407,80.56,5.04,47
+nsga2,4,vent_w1 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=1 warm=14 mut=2,21,1,14,15832,144.0,16984,0,0,5418879,74.73,3.82,47
+nsga2,5,vent_w1 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=1 warm=14 mut=2,21,1,14,16944,160.3,18226,0,0,5416646,74.74,3.96,51
+nsga2,6,vent_w1 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=1 warm=14 mut=2,21,1,14,16208,136.9,17303,0,0,5390530,74.52,3.87,38
+nsga2,7,vent_w1 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=1 warm=14 mut=2,21,1,14,16544,133.4,17611,0,0,5411957,75.42,4.0,56
+nsga2,8,vent_w1 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=1 warm=14 mut=2,21,1,14,15824,112.7,16726,0,0,5422374,74.8,3.87,35
+nsga2,9,vent_w1 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=1 warm=14 mut=2,21,1,14,15504,102.4,16323,0,0,5436379,74.5,3.83,43
+nsga2,10,vent_w1 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=1 warm=14 mut=2,21,1,14,16344,127.3,17362,0,0,5411901,77.52,4.23,52
+nsga2,1,vent_w3 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=3 warm=14 mut=2,21,3,14,15248,42.1,15585,0,0,5401623,195.81,12.62,49
+nsga2,2,vent_w3 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=3 warm=14 mut=2,21,3,14,15664,68.4,16211,0,0,5445658,190.65,10.22,63
+nsga2,3,vent_w3 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=3 warm=14 mut=2,21,3,14,17712,86.5,18404,0,0,5301091,190.44,9.7,92
+nsga2,4,vent_w3 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=3 warm=14 mut=2,21,3,14,15888,79.0,16520,0,0,5402393,186.52,9.8,53
+nsga2,5,vent_w3 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=3 warm=14 mut=2,21,3,14,17184,83.5,17852,0,0,5422315,190.04,9.7,67
+nsga2,6,vent_w3 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=3 warm=14 mut=2,21,3,14,16248,70.6,16813,0,0,5376291,187.79,9.9,65
+nsga2,7,vent_w3 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=3 warm=14 mut=2,21,3,14,16144,71.3,16714,0,0,5456364,188.5,9.77,76
+nsga2,8,vent_w3 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=3 warm=14 mut=2,21,3,14,14848,64.0,15360,0,0,5361935,178.75,9.44,66
+nsga2,9,vent_w3 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=3 warm=14 mut=2,21,3,14,16952,65.0,17472,0,0,5341477,184.11,9.65,74
+nsga2,10,vent_w3 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=3 warm=14 mut=2,21,3,14,16032,56.4,16483,0,0,5348867,180.59,9.58,74
+nsga2,1,vent_w6 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=6 warm=14 mut=2,21,6,14,21288,188.0,22792,0,0,5431423,413.03,21.09,98
+nsga2,2,vent_w6 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=6 warm=14 mut=2,21,6,14,21392,207.7,23054,0,0,5505185,413.03,20.98,94
+nsga2,3,vent_w6 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=6 warm=14 mut=2,21,6,14,23304,267.9,25447,0,0,5606164,419.05,20.85,54
+nsga2,4,vent_w6 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=6 warm=14 mut=2,21,6,14,21832,212.9,23535,0,0,5475482,420.21,20.47,76
+nsga2,5,vent_w6 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=6 warm=14 mut=2,21,6,14,23120,285.3,25402,0,0,5319394,423.11,21.11,71
+nsga2,6,vent_w6 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=6 warm=14 mut=2,21,6,14,22464,304.9,24903,0,0,5418719,423.79,21.29,107
+nsga2,7,vent_w6 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=6 warm=14 mut=2,21,6,14,21336,188.2,22842,0,0,5351129,422.05,20.92,103
+nsga2,8,vent_w6 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=6 warm=14 mut=2,21,6,14,20536,185.1,22017,0,0,5429855,408.26,20.74,70
+nsga2,9,vent_w6 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=6 warm=14 mut=2,21,6,14,21648,225.8,23454,0,0,5437597,434.73,30.86,74
+nsga2,10,vent_w6 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=6 warm=14 mut=2,21,6,14,23568,294.5,25924,0,0,5421990,423.94,22.96,82
+nsga2,11,vent_w6 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=6 warm=14 mut=2,21,6,14,22488,252.3,24506,0,0,5487951,419.67,21.36,129
+nsga2,12,vent_w6 | pen=soft evals=35000 pop=100 pick=eps | data=datos init=levantes tau=0.1 lambda=1 window=6 warm=14 mut=2,21,6,14,20416,220.5,22180,0,0,5455384,415.37,20.73,77
