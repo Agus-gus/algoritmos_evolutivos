@@ -173,11 +173,28 @@ def safe(doc, title, fn):
 
 
 # ============================================================ carga de datos
+
+def _read_rolling_csv(path):
+    try:
+        return pd.read_csv(path)
+    except pd.errors.ParserError:
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            rows = [line.rstrip("\r\n").split(",") for line in fh if line.strip()]
+        if not rows:
+            return pd.DataFrame()
+        header = rows[0]
+        ncols = len(header)
+        clean = [r[:ncols] for r in rows[1:] if len(r) == ncols]
+        df = pd.DataFrame(clean, columns=header)
+        for col in df.columns:
+            df[col] = pd.to_numeric(df[col], errors="ignore")
+        return df
+
 def load_rolling():
     frames = []
     for f in sorted(BASE.glob("*/rolling_summary.csv")):
         try:
-            d = pd.read_csv(f)
+            d = _read_rolling_csv(f)
             d["fuente"] = f.parent.name
             frames.append(d)
         except Exception as e:
@@ -320,7 +337,7 @@ def front_section(doc, tag, fdir):
         eq = [c for c in groups_hv if c.endswith("_soft") and c.replace("_soft", "_cdom") in groups_hv]
         for c in eq:
             c2 = c.replace("_soft", "_cdom")
-            if np.allclose(sorted(groups_hv[c]), sorted(groups_hv[c2])):
+            if len(groups_hv[c]) == len(groups_hv[c2]) and np.allclose(sorted(groups_hv[c]), sorted(groups_hv[c2])):
                 txt.append(f"{nm(c)} y {nm(c2)} dan resultados idénticos: R1 no se activa en este escenario, por lo que ambas formas de manejarla son equivalentes.")
         doc.note(txt)
     dt = None
